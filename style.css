@@ -1,0 +1,75 @@
+:root { --bg: #141414; --red: #E50914; --muted: #b3b3b3; --pad: 4vw; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: #fff; font-family: Manrope, Arial, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Navbar */
+#navbar { position: fixed; top: 0; width: 100%; z-index: 10; display: flex; align-items: center;
+  gap: 28px; padding: 16px var(--pad); background: linear-gradient(#000c, transparent); transition: background .3s; }
+#navbar.scrolled { background: #0b0b0bf5; box-shadow: 0 2px 12px #000a; }
+.logo { font: 2.2rem 'Bebas Neue', Impact, sans-serif; color: var(--red); text-decoration: none; letter-spacing: 2px; }
+nav { display: flex; gap: 18px; }
+nav button { color: var(--muted); white-space: nowrap; }
+nav button:hover, nav button.active { color: #fff; font-weight: 800; }
+#search { margin-left: auto; width: 240px; max-width: 100%; min-width: 0; padding: 8px 12px; background: #000b; border: 1px solid #555; border-radius: 4px; }
+.avatar { flex: none; width: 36px; height: 36px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, var(--red), #7a0f6b); }
+
+/* Hero */
+#hero { min-height: 88vh; display: flex; align-items: center; padding: 100px var(--pad) 60px; background: center/cover; }
+.hero-text { max-width: 560px; }
+h1 { font: clamp(3rem, 8vw, 6.5rem)/.95 'Bebas Neue', Impact, sans-serif; }
+.hero-text p { margin: 14px 0; line-height: 1.6; }
+.btn { display: inline-block; padding: 11px 24px; margin: 0 8px 8px 0; border-radius: 4px; background: #6d6d6eb3; font-weight: 800; transition: transform .2s, opacity .2s; }
+.btn:hover { transform: scale(1.05); opacity: .85; }
+.btn.light { background: #fff; color: #000; }
+.btn.red { background: var(--red); }
+
+/* Chips and rows */
+main { min-height: 60vh; }
+#chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 20px var(--pad) 0; }
+#chips button { border: 1px solid #555; border-radius: 20px; padding: 5px 14px; }
+#chips button.active { background: #fff; color: #000; }
+h2 { padding: 26px var(--pad) 0; font-size: 1.3rem; }
+.row-wrap { position: relative; }
+.row { display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth; padding: 22px var(--pad); scrollbar-width: none; }
+.arrow { position: absolute; top: 22px; bottom: 22px; width: var(--pad); min-width: 32px; background: #000a; font-size: 2rem; z-index: 3; opacity: 0; }
+.arrow.right { right: 0; }
+.row-wrap:hover .arrow, .arrow:focus-visible { opacity: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; padding: 22px var(--pad); }
+.empty { padding: 40px var(--pad); color: var(--muted); }
+
+/* Cards */
+.card { position: relative; flex: 0 0 190px; aspect-ratio: 2/3; border-radius: 6px; overflow: hidden; background: #333; cursor: pointer; transition: transform .3s; }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card:hover, .card:focus-within { transform: scale(1.09); z-index: 2; box-shadow: 0 10px 30px #000; }
+.caption { position: absolute; inset: auto 0 0; padding: 40px 10px 10px; background: linear-gradient(transparent, #000 60%); font-size: .8rem; }
+.caption strong { display: block; font: 1.5rem/1.1 'Bebas Neue', Impact, sans-serif; }
+.extra { max-height: 0; opacity: 0; overflow: hidden; transition: .3s; }
+.card:hover .extra, .card:focus-within .extra { max-height: 90px; opacity: 1; }
+.extra button { margin: 8px 4px 0 0; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #fff; background: #222; }
+
+/* Modal */
+dialog { margin: auto; width: min(760px, 94vw); background: #181818; color: #fff; border: 0; border-radius: 10px; }
+dialog[open] { animation: pop .25s ease; }
+dialog::backdrop { background: #000c; }
+dialog video, dialog .banner { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; }
+.details { padding: 24px; line-height: 1.6; }
+.details > * { margin-bottom: 12px; }
+.close { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: #181818; }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
+footer { padding: 40px var(--pad); color: #777; font-size: .85rem; }
+
+/* Tablet and mobile */
+@media (max-width: 850px) {
+  #navbar { flex-wrap: wrap; gap: 10px 14px; }
+  nav { order: 3; width: 100%; overflow-x: auto; }
+  #search { flex: 1; width: auto; }
+}
+@media (max-width: 600px) {
+  .card { flex-basis: 135px; }
+  .arrow { display: none; }
+  #hero { min-height: 80vh; align-items: flex-end; padding-top: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
